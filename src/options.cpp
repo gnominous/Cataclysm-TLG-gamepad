@@ -2170,6 +2170,16 @@ void options_manager::add_options_interface()
              to_translation( "If true, enable input from joystick." ),
              true, COPT_CURSES_HIDE
            );
+        add( "JOY_INPUT_MODE", page_id, to_translation( "Joystick input mode"),
+             to_translation( "Keyboard: interpret some inputs as keyboard codes.  Joystick: use raw joystick input.  "
+             "If you are using the default bindings, leave this set to 'Keyboard'. If you want to change your joystick bindings, and they are not working properly, set it to 'Joystick'." ),
+             {    // default behavior: convert joystick buttons to keyboard keys for DPAD (arrow keys), LB (backtab), RB (tab), BACK/START/B (esc), A (enter) and RS AXIS (numpad)
+                 { "kb", to_translation( "Keyboard" ) },
+             // use raw joystick inputs, required for rebinding the buttons above
+             { "joy", to_translation( "Joystick" ) }
+             },
+             "kb", COPT_CURSES_HIDE );
+        get_option( "JOY_INPUT_MODE" ).setPrerequisite( "ENABLE_JOYSTICK" );
 
         add( "HIDE_CURSOR", page_id, to_translation( "Hide mouse cursor" ),
              to_translation( "Show: cursor is always shown.  Hide: cursor is hidden.  HideKB: cursor is hidden on keyboard input and unhidden on mouse movement." ),
