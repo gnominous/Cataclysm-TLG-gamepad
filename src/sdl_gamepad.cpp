@@ -9,6 +9,7 @@
 #include "debug.h"
 #include "input.h"
 #include "input_enums.h"
+#include "options.h"
 #include "point.h"
 #include "ui_manager.h"
 #include "game.h"
@@ -763,9 +764,13 @@ bool is_alt_held()
 
 bool is_in_menu()
 {
+    // If joystick input mode is set to "joy", don't bother checking the ui state and just send the joystick input
+    if( get_option<std::string>( "JOY_INPUT_MODE" ) == "joy" )
+        return 0;
     // If the UI stack has more than 1 element, it usually means a menu is open
     // on top of the main game UI.
-    return ui_adaptor::ui_stack_size() > 2;
+    else
+        return ui_adaptor::ui_stack_size() > 2;
 }
 
 bool is_active()
